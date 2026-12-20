@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Rescue Admin Login</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.login-box {
+    max-width: 400px;
+    margin: 70px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.login-box h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    text-align: center;
+    color: #666;
+}
+
+.login-box button {
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>🔐 Admin Login</h1>
+<p>Food Rescue Administration</p>
+
+<form id="loginForm">
+
+<label>Username</label>
+<input type="text" id="username"
+placeholder="Enter username" required>
+
+<label>Password</label>
+<input type="password" id="password"
+placeholder="Enter password" required>
+
+<button type="submit" class="btn">
+Login
+</button>
+
+<p id="message"></p>
+
+</form>
+</div>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const username =
+    document.getElementById("username").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    if (username === "admin" &&
+        password === "food123") {
+
+        sessionStorage.setItem("adminLoggedIn", "true");
+
+        window.location.href = "admin.html";
+
+    } else {
+
+        document.getElementById("message").textContent =
+        "Incorrect username or password!";
+  
+
+    }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate Food - Food Rescue</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0fff4;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+h1 {
+    color: #147d43;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    color: #555;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    background: #147d43;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    margin-top: 22px;
+    font-size: 17px;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    color: #147d43;
+    margin-top: 20px;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍲 Donate Food</h1>
+<p>Help us save food and feed people.</p>
+
+<div class="welcome-text">
+    Please donate only fresh and safe-to-eat food.
+    Our team will contact you to arrange collection.
+</div>
+
+<form id="donateForm">
+
+<label>Hostel / Restaurant Name</label>
+<input type="text" name="business" required>
+
+<label>Owner Name</label>
+<input type="text" name="owner" required>
+
+<label>Mobile Number</label>
+<input type="tel" name="phone"
+pattern="[0-9]{10}" maxlength="10"
+placeholder="10 digit mobile number" required>
+
+<label>Full Address</label>
+<textarea name="address" required></textarea>
+
+<label>Food Name</label>
+<input type="text" name="food" required>
+
+<label>Food Quantity (kg)</label>
+<input type="number" name="quantity" min="0.1" step="0.1" required>
+
+<label>Number of People It Can Feed</label>
+<input type="number" name="people" min="1" step="1" required>
+
+<label>Food Type</label>
+<select name="type" required>
+    <option value="">Select food type</option>
+    <option value="Veg">Veg</option>
+    <option value="Non-Veg">Non-Veg</option>
+</select>
+
+<label>Food Preparation Time</label>
+<input type="datetime-local" name="prepared" required>
+
+<label>Food Available Until</label>
+<input type="datetime-local" name="deadline" required>
+
+<button type="submit">Submit Food Donation</button>
+
+</form>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+document.getElementById("donateForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const formData = new FormData(this);
+    const donation = Object.fromEntries(formData.entries());
+
+    donation.quantity = Number(donation.quantity);
+    donation.people = Number(donation.people);
+
+    if (donation.quantity <= 0 || donation.people < 1) {
+        alert("Please enter a valid quantity and number of people.");
+        return;
+    }
+
+    if (new Date(donation.deadline) <= new Date(donation.prepared)) {
+        alert("Food availability deadline must be after preparation time.");
+        return;
+    }
+
+    const saved = saveDonation(donation);
+
+    if (saved) {
+        alert("Thank you for donating! Our Food Rescue team will contact you soon to arrange food collection.");
+        this.reset();
+    } else {
+        alert("Donation could not be saved. Please try again.");
+    }
+
+});
+</script>
+
+</body>
+</html>
